@@ -1,0 +1,214 @@
+\documentclass[11pt]{article}
+\usepackage[T1,OT1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,booktabs}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Spanning trees in clique-free graphs of prescribed diameter and excess},pdfauthor={Bowen Zuo and Xiaojuan Luo}}
+\newcommand{\dstroke}{\pdfliteral direct{/Span << /ActualText <FEFF0111> >> BDC}{\fontencoding{T1}\selectfont\dj}\pdfliteral direct{EMC}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\M}{M_w(d,r)}
+\newcommand{\Z}{\mathbb Z}
+\setlength{\emergencystretch}{2em}
+\title{Spanning trees in clique-free graphs\\of prescribed diameter and excess}
+\author{Bowen Zuo\quad and\quad Xiaojuan Luo\thanks{Corresponding author.}\\[3pt]
+\small East China University of Science and Technology\\
+\small\texttt{blackwhitez246@gmail.com}\quad\texttt{luoxj@ecust.edu.cn}}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\enlargethispage{2\baselineskip}
+\begin{abstract}
+For graphs of diameter $d$ and order $d+1+w$ containing no $K_r$, we give a finite rule for the largest number of spanning trees and all extremizers. A template has at most $4w+2$ vertices. Its variable paths contribute to distances but leave the number of trees unchanged. One length vector tests feasibility, even when other vectors of the same sum fail. The full family is given by linear constraints. For $w=3$ the maxima at diameter three are $576,864,1296$ for $r=4,5,\ge6$, respectively. From diameter four onward they are $800,1200,1296$. We describe all equality cases and give Lean proofs of the rule and the classification.
+\end{abstract}
+
+\section{The problem and the answers}
+Write $\tau(G)$ for the number of spanning trees, distinguished by their edge sets. Throughout, graphs are finite, simple, undirected and connected. For integers $w\ge0$, $d\ge3$, $r\ge4$, let $\M$ be the maximum of $\tau(G)$ subject to
+\[
+ |V(G)|=d+1+w,\qquad \diam G=d,\qquad K_r\not\subseteq G .
+\]
+Damnjanovi\'c, Maccarello and Ran\dstroke{}elovi\'c~\cite[Problem 6.1]{dmr} ask for this maximum and the graphs attaining it. We give an algorithmic answer for all the parameters and closed formulas through excess three. The combinatorial search may grow rapidly with $w$.
+
+Theorem 1.3 of~\cite{dmr} concerns $r=3$ and reduces that case to the bipartite problem solved in~\cite{xx}. A clique meets a diametral path in at most two vertices. Thus for $r\ge w+3$ the restriction disappears, as observed in~\cite[Section 6]{dmr}, and the problem becomes that of~\cite[Problem 5.1]{xx}. A public computation~\cite{jb} reports the values and families for $w\le2$. We recover them, correct one count of isomorphism classes, and treat excess three. 
+
+\begin{theorem}\label{th:rule}
+Enumerate the templates $K$ of Section~\ref{sec:paths} and their sets of lengths $X_K$ in~\eqref{eq:x}. Then
+\[
+ \M=\max_{K:\, X_K\ne\varnothing}\tau(K).
+\]
+For every maximizing template take every vector in $X_K$ and expand its marked edges. The resulting graphs up to unrestricted isomorphism are exactly the extremizers. A template has at most $4w+2$ vertices and $w+1$ variables. The numbers of templates, constraints and arithmetic operations for optimization and description of the answer are bounded in terms of $w$ alone, allowing for the bit lengths of the integers.
+\end{theorem}
+
+Let $C(s_0,\ldots,s_d)$ have cliques of the indicated orders in sequence, with all edges between consecutive layers and no edges between more distant layers. Write $1^a$ for $a$ singleton layers. A deletion in a layer removes one internal edge. All choices, reversals and relabelings are allowed.
+
+\begin{theorem}\label{th:three}
+For $w=3$ the following list is exhaustive. In each row $a,c$ are positive, with the indicated sum. A dash means that no edge is removed.
+\end{theorem}
+\begin{center}
+\small
+\begin{tabular}{@{}cclll@{}}
+\toprule
+$r$ & $d$ & Maximum & Layer sequence & Deletion\\
+\midrule
+4 & 3 & 576 & $1,2,3,1$ & one in each nonsingleton layer\\
+4 & $\ge4$ & 800 & $1^a,2,2,2,1^c$, $a+c=d-2$ & middle pair\\
+5 & 3 & 864 & $1,2,3,1$ & one in either nonsingleton layer\\
+5 & $\ge4$ & 1200 & $1^a,2,2,2,1^c$, $a+c=d-2$ & ---\\
+$\ge6$ & $\ge3$ & 1296 & $1^a,2,3,1^c$, $a+c=d-1$ & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Compressing paths}\label{sec:paths}
+Choose an endpoint $o$ of a diametral path and use distance from $o$ as the layer index. Edges have layer difference at most one. Every vertex after layer zero has a neighbor in the preceding layer. Conversely, starting with a singleton root layer, these two local conditions give the claimed root distances by following predecessors and using the bound on layer differences. They need not bound the diameter by the final layer index. The last layer may have several vertices.
+
+If $w>0$, list the nonsingleton layer sizes as $1+b_1,\ldots,1+b_m$, where $b_i>0$ and $\sum b_i=w$. In each of the $m+1$ gaps, including the two ends, record whether there are zero, one, or at least two singleton layers. The initial gap cannot be empty. At an internal gap of size zero the two nonsingleton layers are adjacent. At size one they share the same singleton interface. For size $g\ge2$ keep the two end vertices and mark the edge between them. It represents a path of $g-1=1+x$ edges. In particular $g=2$ introduces no internal vertex. An empty terminal gap leaves a nonsingleton last layer.
+
+An edge joining consecutive singleton layers is forced and is the unique edge across the corresponding prefix cut. It is a bridge. Each removed vertex has just its two path neighbors. Thus contraction retains all other edges, and expansion restores both vertices and edges by matching positions along each path. For $w=0$ use a single marked edge and $x=d-1$, with $m=0$. In general, writing $N=|V(K)|$, $p$ for the number of marks and $D$ for the last compressed index, we have
+\[
+ N\le w+m+2(m+1)\le4w+2,\qquad p\le m+1\le w+1,\qquad D+1=N-w.
+\]
+Enumerate all ordered compositions, gap types and edge subsets within the allowed band. Require predecessors and reject any $K_r$. The clique test is invariant under expansion since no bridge lies in a triangle and new vertices lie only on bridges. For $r>N$ no clique test is needed.
+
+\subsection{All distances and one feasibility test}
+Index the marks from left to right. For retained vertices $u,v$ let $I(u,v)$ consist of the marked cuts separating them, and put $\delta(u,v)=\dist_K(u,v)$. Every simple path crosses each separating bridge once and every other bridge zero times. Hence
+\[
+ \dist_x(u,v)=\delta(u,v)+\sum_{i\in I(u,v)}x_i .
+\]
+No internal vertex can raise the diameter beyond the maximum on the retained vertices. Indeed, on a marked path $AB$ of length $l$, positions $t,s$ have distance $|t-s|$. For internal positions the maximum is $l-2$ if $l\ge2$, allowing equality of the two positions. There are none if $l=1$. From a retained vertex on the $A$ side, distance to position $t$ is the distance to $A$ plus $t$, maximized internally at $l-1$. On the other side the maximum occurs at $1$. For two marked paths $AB,CF$ in order, the distance between internal positions is
+$l_1-t+\dist_x(B,C)+s$. Its maximum, when both interiors exist, is $\dist_x(A,F)-2$, attained at $1,l_2-1$. All these distances are realized by joining the forced path portions to shortest paths.
+
+The root and a last vertex are $D+\sum_i x_i$ apart. Substitution into the upper bound on every retained pair therefore gives precisely
+\begin{equation}\label{eq:x}
+ X_K=\left\{x\in\Z_{\ge0}^{p}: \sum_i x_i=d-D,\quad
+ \sum_{i\notin I(u,v)}x_i\ge\delta(u,v)-D\quad (u,v\in V(K))\right\}.
+\end{equation}
+The order condition follows from $D+1=N-w$. Empty sums are zero. Reject a negative total. For $p=0$ test the empty vector directly.
+
+\begin{lemma}\label{le:front}
+If $p>0$ and $T=d-D\ge0$, then $X_K$ is nonempty exactly when it contains $(T,0,\ldots,0)$.
+\end{lemma}
+\begin{proof}
+Let the first mark start at $A$ in layer $i$. For $u$ on its left and $v$ on its right, the distance is $\delta(u,A)+\operatorname{level}_x(v)-i$, since every root path to $v$ goes through $A$. Taking a last vertex shows that feasibility requires $\delta(u,A)\le i$ for each such $u$. This bound works for every distribution of the same total. Moving all extra length to the first mark can only shorten or preserve distances between retained vertices on the same side. The internal positions were covered above.
+\end{proof}
+
+\subsection{A second description by runs}\label{sec:runs}
+Group each maximal run of nonsingleton layers with the singleton immediately on its left and the one on its right if present. Call the resulting graphs $A_1,\ldots,A_k$. Consecutive pieces may share a single vertex. All remaining edges join consecutive singletons. Let $h_i$ be the height of $A_i$ measured from its left endpoint and choose $z_i$ in its final layer. Define
+\[
+ e_i=|V(A_i)|-1-h_i,\qquad D_i=\diam A_i,\qquad
+ R_i=\max_{v\in V(A_i)}\dist_{A_i}(v,z_i).
+\]
+Every internal layer has at least two vertices. Thus $\sum_i e_i=w$, $k\le w$, $h_i\le e_i+1$ and $|V(A_i)|\le2e_i+2$.
+Let $y_0,\ldots,y_k$ count the bridge edges before, between and after the pieces. At an internal gap $y_j=0$ means a shared vertex. A nonsingleton final layer is permitted only on the last piece with $y_k=0$. With no pieces we have $y_0=d$. Each positive coordinate corresponds to one mark and equals $1+x$ for its variable. Put
+$q_i=\sum_{j<i,\,j\ge1}h_j+\sum_{j=0}^{i-1}y_j$.
+For fixed pieces and a fixed zero pattern the metric conditions are exactly
+\begin{equation}\label{eq:runs}
+ \sum_i h_i+\sum_j y_j=d,\qquad D_i\le d,\qquad R_i\le q_i+h_i\quad (1\le i\le k).
+\end{equation}
+Indeed, each piece embeds isometrically, since a detour outside would repeat a cut vertex. From a farthest vertex for $R_i$ to a last vertex the distance is $R_i+d-q_i-h_i$, choosing $z_i$ itself if there is no suffix. Conversely, the distance from a point of $A_i$ to a point farther right is at most this quantity. From a vertex on a bridge path to a later vertex, the distance is just their layer difference. These facts cover all pairs. Formula~\eqref{eq:runs} also proves Lemma~\ref{le:front}, since placing the excess length first maximizes every prefix sum simultaneously.
+
+For example, label vertices $0$ through $7$ in layer order with widths $(1,1,2,2,1,1)$ and use just the edges $01,12,13,24,35,46,67$. The two marks are $01,67$. At $d=6$, the two choices $(1,0)$ and $(0,1)$ yield diameters six and seven respectively. Testing only the sum would lose a necessary condition on the whole family.
+
+\subsection{Tree counts and optimization}
+\begin{proof}[Proof of Theorem~\ref{th:rule}]
+Every spanning tree uses every bridge. Replacing a marked edge in a tree by its entire path and contracting the path back are mutually inverse operations. At a shared cut vertex the restrictions of a spanning tree to the two sides are trees, since a simple path cannot leave and return through that vertex. Conversely their union is connected and acyclic. Thus
+\[
+ \tau(G_x)=\tau(K)=\prod_{i=1}^k\tau(A_i),
+\]
+with empty product one. An admissible graph always exists. Attach $w$ new leaves to the neighbor of one end of a path of length $d$. The other endpoint remains at distance $d$ from each new leaf, and no distance is larger.
+
+Every admissible graph was encoded and every accepted vector reconstructs one. Maximizing over the nonempty families and retaining all ties therefore proves both directions of the assertion. There are $2^{w-1}$ compositions when $w>0$, at most $2\cdot3^m$ gap patterns per composition, and at most $2^{\binom{4w+2}{2}}$ edge subsets per pattern. Tree counts use at most that many subsets per template. Formula~\eqref{eq:x} uses at most $\binom N2+p+1$ constraints, ignoring identical pairs, and Lemma~\ref{le:front} needs a single trial. None of these loops has length $d$.
+\end{proof}
+
+For two specified expansions one may test all vertex bijections, discarding a prefix as soon as a mapped pair disagrees in adjacency. An isomorphism extends only surviving prefixes. A full successful map certifies equality up to isomorphism. On failure one can replay the ordered search on the edge lists, or give a disagreeing pair for every bijection. This comparison uses the expanded sizes and need not preserve the roots.
+
+\section{Finite calculations for small excess}\label{sec:calc}
+For any fixed layer sequence, call the set of all edges of layer difference at most one the band. Adding a missing band edge preserves root distances and cannot increase other distances. It strictly increases the number of spanning trees, since adding it to an old tree and removing an old edge of the resulting cycle produces a new tree containing it. In an extremizer every missing band edge would therefore create a forbidden clique.
+
+For a piece, ignore the global distance bounds temporarily. A clique of size at least three cannot cross a one-vertex join. Predecessors of vertices after the initial layer of the piece must be in that piece. Thus every eligible piece extends to a band-maximal one subject to the clique restriction, and a proper extension gives a strict upper bound. We check the metric conditions separately on all winners.
+
+Here is pseudocode for the local tables. Label vertices consecutively by layer, starting at zero. The band $U$ has at most 15 edges and the vertex count $m$ is at most eight in these tables.
+\begin{quote}\small
+For each subset $E$ of $U$ do the following.
+\begin{enumerate}
+\item Skip $E$ if a predecessor is missing, if some $r$ vertices are pairwise adjacent, or if some edge in $U\setminus E$ can be added without producing such a set.
+\item Initialize $t=0$. For each $(m-1)$-subset $F$ of $E$, start with $X=\{0\}$. Repeat $m-1$ times the operation of adjoining every neighbor of $X$ along $F$. If $|X|=m$, increment $t$.
+\item Record $(t,U\setminus E)$. Keep every record with largest $t$.
+\end{enumerate}
+\end{quote}
+The expansion of $X$ tests connectedness because every reachable vertex is reachable in at most $m-1$ steps. A connected spanning subgraph with $m-1$ edges is a tree. This proves the count directly. A separate proof in Lean branches on a missing edge of a forbidden clique and excludes impossible predecessors. Each resulting upper graph contains the graph under consideration. Its trees are counted by processing edges in sequence, either skipping the edge or joining two distinct components. Only one-component leaves count. These choices enumerate the acyclic connected edge sets exactly once. Strict increase under edge addition forces equality of the input and its upper graph whenever both reach the bound.
+
+\subsection{Excess at most two}
+The local maxima are as follows. A row ending in a nonsingleton is terminal.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Widths & $r=4$ & $r\ge5$\\\midrule
+$1,2$ &3&3\\
+$1,2,1$ &8&8\\
+$1,3$ &8&16\\
+$1,3,1$ &45&75\\
+$1,2,2$ &24&40\\
+$1,2,2,1$ &60&100\\\bottomrule
+\end{tabular}
+\end{center}
+For the last row at $r=4$, deleting either internal edge gives 60 and deleting a cross edge gives 55. For $1,2,2$ the corresponding values for a left internal, cross or right internal deletion are $24,21,20$. In a triple preceded by a singleton the three incoming edges are forced. One internal deletion in the triple breaks the four-clique on either side when necessary.
+
+At $w=0$ the path has value one. At $w=1$ the full sequence $(1^a,2,1^c)$, $a+c=d$, gives eight. Here and below runs of ones in the displayed winners have positive lengths. At $w=2$, $r\ge5$, the full $(1^a,2,2,1^c)$, $a+c=d-1$, gives 100, beating both 75 and $8^2$. For $r=4$, $d=3$, the winner is $(1,2,2,1)$ with one internal deletion, of value 60. Two separated interior pairs need height at least four, and a separated terminal pair yields at most $8\cdot3$. For $r=4$, $d\ge4$, precisely the full sequences
+\[
+ (1^a,2,1^b,2,1^c),\qquad a+b+c=d-1,
+\]
+give 64. These graphs satisfy the clique restrictions. Successive layers have all cross edges, so different layers realize their index difference and two vertices of one layer are at distance at most two. This proves attainment and excludes any additional cases by the strict bounds.
+
+The two singleton ends form the unique unordered diametral pair since $d\ge3$. Consequently isomorphisms preserve the layer sequence up to reversal. For the separated family reversal exchanges $a,c$. Among $\binom{d-2}{2}$ triples it fixes $\lfloor(d-2)/2\rfloor$. The number of orbits is therefore $\lfloor(d-2)^2/4\rfloor$. The count $\lfloor((d-1)^2+2)/4\rfloor$ in~\cite{jb} gives two at $d=4$, where only $(1,1,1)$ is possible. This changes neither the family nor the maximum.
+
+\subsection{Excess three}
+\begin{proof}[Proof of Theorem~\ref{th:three}]
+The ordered excesses on the nonsingleton layers are $(3)$, $(2,1)$, $(1,2)$ or $(1,1,1)$. Any split into three pieces contributes at most $8^3=512$. With two pieces, one has excess two and the other excess one. Their product is at most $60\cdot8=480$ for $r=4$ and $100\cdot8=800$ for $r\ge5$. All are strictly below the proposed values in their respective columns.
+
+For a single piece the table gives the maximum followed in parentheses by the number of band-maximal labeled edge sets passing the predecessor test and the number of those attaining the row maximum. Both orientations are included because the predecessor test is directed. Adjacent layers together have at most five vertices.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Widths & $r=4$ & $r=5$ & $r\ge6$\\\midrule
+$1,4$ &45 (7,3)&75 (6,6)&125 (1,1)\\
+$1,4,1$ &384 (7,3)&576 (6,6)&864 (1,1)\\
+$1,2,3$ &120 (22,3)&200 (10,1)&300 (1,1)\\
+$1,3,2$ &224 (22,6)&360 (10,3)&540 (1,1)\\
+$1,2,3,1$ &576 (40,3)&864 (10,4)&1296 (1,1)\\
+$1,3,2,1$ &576 (22,3)&864 (10,4)&1296 (1,1)\\
+$1,2,2,2$ &320 (26,1)&480 (1,1)&480 (1,1)\\
+$1,2,2,2,1$ &800 (26,1)&1200 (1,1)&1200 (1,1)\\
+\bottomrule
+\end{tabular}
+\end{center}
+No terminal nonsingleton row reaches the proposed bound. The last row requires height four. At height three the two rows with interior sizes two and three win in all columns. At larger heights the last row wins in the first two columns only.
+
+For $1,2,3,1$ the winning missing sets at $r=4$ are $\{12,e\}$ with $e\in\{34,35,45\}$. At $r=5$ they are the four singletons from $\{12,34,35,45\}$. At $r\ge6$ the band is full. Reversing gives exactly the winners of the other orientation. For $1,2,2,2,1$ the only winning deletion at $r=4$ is $34$, and the band is full at $r=5$. The free bridges before and after the piece number $a-1$ and $c-1$. Their sum is $d$ minus its height.
+
+For the first row of Theorem~\ref{th:three}, two disjoint missing edges among the five interior vertices limit a clique there to three. The triple next to an endpoint also has a missing edge. For the second row, every potential four-clique needs the deleted middle edge. For the third row only the five interior vertices could form a five-clique and one edge is absent. For the remaining rows adjacent layer sizes already suffice. All consecutive layers are fully joined, so the same distance argument as before gives diameter $d$, and the order is $d+4$. Hence every listed choice attains its bound.
+\end{proof}
+
+The unique unordered diametral pair again determines the layers up to reversal. In the two rows with three interior pairs, $(a,c)$ is taken up to interchange, giving $\lfloor(d-2)/2\rfloor$ classes. For $r=5,d=3$, deletion in the pair and deletion in the triple are inequivalent. For $r=4,d=3$ there is one class. For $r\ge6$ orient the sequence with the pair first. The $d-2$ possible values of $a$ give distinct classes.
+
+\section{Verification and scope}
+The accompanying Lean source proves Theorem~\ref{th:rule} via~\eqref{eq:runs}. Its entry point \texttt{Count25.question25} gives a finite set of codes depending on $w$, a feasibility witness, and a two-way characterization of equality using unrooted graph isomorphism. The input graph is unrestricted apart from the stated hypotheses. Trees are spanning subgraphs on its vertex type satisfying \texttt{SimpleGraph.IsTree}. The proof of \texttt{Count25.question25\_three} uses the five cases of \texttt{Explicit.row}. The local bounds and winning edge sets are checked in Lean without importing the output of an external computation.
+
+The formal statements use classical finite sets. The executable search, the supplementary orbit counts and the intermediate counts of maximal labeled edge sets are separate checks. In particular, the proof of optimality needs bounds for all subgraphs and equality at the indicated edge sets, independently of how many maximal edge sets were visited. The source archive includes the dependency lock, the declaration audit, and instructions for kernel replay.
+
+\paragraph{Contributions and disclosure.}
+Bowen Zuo provided the ideas, decisions and methods and coordinated the work. Xiaojuan Luo supervised the research direction. AI assisted with code writing and related tasks. The authors report no grant funding.
+
+\begin{thebibliography}{9}
+\bibitem{dmr} I. Damnjanovi\'c, J. A. Maccarello and \v Z. Ran\dstroke{}elovi\'c.
+Maximum number of spanning trees in triangle-free graphs with a prescribed order and diameter.
+\href{https://arxiv.org/abs/2612.37954v1}{arXiv:2612.37954v1}, 2026.
+\bibitem{xx} S. Xu, I. Damnjanovi\'c and K. Xu.
+Maximum number of spanning trees in bipartite graphs with a given diameter.
+\href{https://arxiv.org/abs/2609.15502v1}{arXiv:2609.15502v1}, 2026.
+\bibitem{jb} JuryBu. Exact maximum spanning trees in $K_r$-free diameter-$d$ graphs for surplus $w=n-d-1\in\{0,1,2\}$.
+\href{https://github.com/JuryBu/swarm_math/tree/938771286689c10a4df797644faff089b9a112c9/results/133_damnjanovic_2612_37954_kr_free_max_spanning_trees_w012}{\texttt{swarm\_math}, result 133, table at commit \texttt{938771286689}}, 27 December 2026.
+\end{thebibliography}
+\end{document}

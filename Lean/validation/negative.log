@@ -1,0 +1,10 @@
+REJECT omission c2924c9ad4cf6ef0f67d829e5b2e635b921ec09fa9dd1e6b0bbbfe1cf5d6b655 ('axiom records', 1235, 1236)
+REJECT duplicate 187afdf544b4e38566b1978baa2aa5d2aef7bcbf1ef197fd9e4779e6b530d630 ('axiom records', 1237, 1236)
+REJECT reorder 2f70413303e602a581055cc2282f179497dc981b852ae579340ced946de5fcd3 ('Count25.question25', 'Count25.question25_three')
+REJECT truncated 3f77052504c7000c89a67f3fe402e71e50a1deff609dd0a849735f74855ff925 receipt boundaries
+REJECT bad_axiom d7207c1a401e03b078d10f571ec15207fb6340ccf07fe3c0f0dcc44274cf35fa ('Count25.Admissible', ['Quot.sound', 'injectedAssumption', 'propext'])
+REJECT changed_value f068eea95b90701c39ce0da207e6cb25ad01fc995abeda1cef2f274313106f10 type or definition bytes differ
+REJECT weaker_input e1b1bb5aea85a0d1fe8506361b7a64414025739ab7e99bffb858ae92095e14a7 type or definition bytes differ
+REJECT changed_definition 54b357127464418d1b362150569517fca591643bbbc68e5972e0ee6e866d79ff type or definition bytes differ
+REJECT auxiliary_type fb19fc84da7973f59398146f800573b3226d26fd8457b5a8b1cea07110d336a6 type or definition bytes differ
+ACCEPT reference again f1e11e96597e2913f174fa3f7da79febf01a819497ccf9febbf70875a1ad458d
